@@ -63,6 +63,9 @@ import {
 } from "react-icons/si";
 import "../styles/Home.css";
 import { PROJECTS } from "../data/projects";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, CV_URL } from "../data/profile";
+import { ProjectDetails, ProjectLinks } from "../components/ProjectExtras";
+import Contact from "./Contact";
 
 // Tecnologías flotantes en el fondo
 const FLOATING_TECHS = [
@@ -222,8 +225,12 @@ const EXPERIENCES = [
       "Trabajo en equipo con investigadores y desarrolladores",
     ],
   },
+];
+
+// Actividades (no son experiencia laboral)
+const ACTIVITIES = [
   {
-    title: "Congreso Argentino de Ciencias de la Computación (CACIC)",
+    title: "Organización del Congreso Argentino de Ciencias de la Computación (CACIC)",
     company: "Universidad Nacional de La Rioja",
     date: "Octubre 2022",
     location: "La Rioja, Argentina",
@@ -243,10 +250,10 @@ const CERTIFICATIONS = [
     link: "https://drive.google.com/file/d/1LWHny5CtG4AyZeyDoX61XXt97oWvGqVX/view?usp=sharing",
   },
   {
-    name: "Polo Tecnologico - Introducción a la programación",
+    name: "Talento Tech - Automatización QA",
     image:
-      "https://drive.google.com/thumbnail?id=1I44W7m_3pG4W-RhXaUFJvV5M_II3IpCK&sz=w400",
-    link: "https://drive.google.com/file/d/1I44W7m_3pG4W-RhXaUFJvV5M_II3IpCK/view?usp=sharing",
+      "https://drive.google.com/thumbnail?id=1S55WRp6jobS8HAOKTK0OPHt9EaoQ204l&sz=w400",
+    link: "https://drive.google.com/file/d/1S55WRp6jobS8HAOKTK0OPHt9EaoQ204l/view?usp=sharing",
   },
   {
     name: "UTN - Desarrollo web con React js",
@@ -297,11 +304,26 @@ const CERTIFICATIONS = [
     link: "https://drive.google.com/file/d/1l8N_55DlDcmIY9mWZO5V_z9AtX6YBPJn/view?usp=sharing",
   },
   {
-    name: "Testing QA (en curso)",
-    image: "https://drive.google.com/thumbnail?id=8VWX234YZA567&sz=w400",
-    link: "https://drive.google.com/file/d/8VWX234YZA567/view",
+    name: "Polo Tecnologico - Introducción a la programación",
+    image:
+      "https://drive.google.com/thumbnail?id=1I44W7m_3pG4W-RhXaUFJvV5M_II3IpCK&sz=w400",
+    link: "https://drive.google.com/file/d/1I44W7m_3pG4W-RhXaUFJvV5M_II3IpCK/view?usp=sharing",
+  },
+  {
+    name: "CACIC 2023 - Ingeniería de Requisitos orientada al negocio",
+    image:
+      "https://drive.google.com/thumbnail?id=151tsneoGBLFB-Z2gboHfitWzNpIVh0ns&sz=w400",
+    link: "https://drive.google.com/file/d/151tsneoGBLFB-Z2gboHfitWzNpIVh0ns/view?usp=sharing",
+  },
+  {
+    name: "Argentina Programa - #SéProgramar",
+    image:
+      "https://drive.google.com/thumbnail?id=1xZO3cPLgwQqVPLnqSCoX5srxIE7eXwyF&sz=w400",
+    link: "https://drive.google.com/file/d/1xZO3cPLgwQqVPLnqSCoX5srxIE7eXwyF/view?usp=sharing",
   },
 ];
+
+const VISIBLE_CERTS = 4;
 
 // ── Componente CertCard con manejo de error de imagen ──
 const CertCard = ({ cert }) => {
@@ -333,10 +355,13 @@ const CertCard = ({ cert }) => {
   );
 };
 
+const fullText = "Desarrolladora Full Stack Jr · React y Node.js";
+
 const Home = () => {
   const canvasRef = useRef(null);
   const [typedText, setTypedText] = useState("");
   const [activeSkill, setActiveSkill] = useState("frontend");
+  const [showAllCerts, setShowAllCerts] = useState(false);
   const location = useLocation();
 
   // Scroll to section on landing
@@ -352,8 +377,6 @@ const Home = () => {
       window.history.replaceState({}, document.title);
     }
   }, [location]);
-
-  const fullText = "INGENIERÍA EN SISTEMAS · FULL STACK · QA LEARNING";
 
   // Efecto de escritura
   useEffect(() => {
@@ -453,8 +476,8 @@ const Home = () => {
 
             <p className="pf-desc">
               Estudiante avanzada de Ingeniería y Licenciatura en Sistemas de
-              Información, actualmente capacitándome en Testing QA y tecnologías
-              multiplataforma.{" "}
+              Información (UNLaR). Desarrollo aplicaciones web de punta a punta,
+              del frontend al backend.{" "}
               <a
                 href="#about"
                 onClick={(e) => {
@@ -476,7 +499,7 @@ const Home = () => {
               <Link to="/contact" className="pf-btn-outline">
                 Contactarme
               </Link>
-              <a href="https://drive.google.com/file/d/1E_qaztdh7bmwQo6siWDqtgBA8v1-lnfl/view?usp=sharing" download className="pf-btn-pdf">
+              <a href={CV_URL} target="_blank" rel="noreferrer" className="pf-btn-pdf">
                 <FaDownload /> Descargar CV
               </a>
             </div>
@@ -486,9 +509,7 @@ const Home = () => {
                 <span className="pf-info-label">
                   <FaEnvelope />
                 </span>
-                <a href="mailto:marisasolchaille@gmail.com">
-                  marisasolchaille@gmail.com
-                </a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </div>
               <div className="pf-info-item">
                 <span className="pf-info-label">
@@ -500,14 +521,14 @@ const Home = () => {
 
             <div className="pf-social-row">
               <a
-                href="https://github.com/Marixxa24"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
               >
                 <FaGithub /> GitHub
               </a>
               <a
-                href="https://linkedin.com/in/marisa-chaile"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -549,17 +570,208 @@ const Home = () => {
 
             <div className="pf-stats">
               <div className="pf-stat-card">
-                <span className="pf-stat-number">3+</span>
-                <span className="pf-stat-label">años de experiencia</span>
+                <span className="pf-stat-number">1</span>
+                <span className="pf-stat-label">año en empresa + proyectos propios</span>
               </div>
               <div className="pf-stat-card">
                 <span className="pf-stat-number">{PROJECTS.length}</span>
                 <span className="pf-stat-label">proyectos</span>
               </div>
               <div className="pf-stat-card">
-                <span className="pf-stat-number">10+</span>
+                <span className="pf-stat-number">{CERTIFICATIONS.length}</span>
                 <span className="pf-stat-label">certificaciones</span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────────────────────── */}
+        {/* PROJECTS SECTION */}
+        {/* ──────────────────────────────────────── */}
+        <section id="projects" className="pf-projects-section">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-badge">01</span>
+              <h2 className="section-title">Proyectos Destacados</h2>
+              <div className="section-line" />
+            </div>
+
+            <div className="projects-grid">
+              {PROJECTS.filter((p) => p.featured).map((project) => (
+                <div key={project.name} className="project-card">
+                  {project.img ? (
+                    <div className="project-image">
+                      <img
+                        src={project.img}
+                        alt={project.name}
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <div className="project-image project-image-placeholder">
+                      <span>{project.name}</span>
+                      {project.badge && <small>{project.badge}</small>}
+                    </div>
+                  )}
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                  <div className="project-tech">
+                    {project.tech.map((t, i) => (
+                      <span key={i} className="project-tech-tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <ul className="project-features">
+                    {project.features.map((f, i) => (
+                      <li key={i}>✓ {f}</li>
+                    ))}
+                  </ul>
+                  <ProjectDetails project={project} />
+                  <div className="project-links">
+                    <ProjectLinks project={project} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="section-more">
+              <Link to="/projects" className="pf-btn-outline">
+                Ver todos los proyectos ({PROJECTS.length}) →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────────────────────── */}
+        {/* EXPERIENCE SECTION */}
+        {/* ──────────────────────────────────────── */}
+        <section id="experience" className="pf-experience-section">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-badge">02</span>
+              <h2 className="section-title">Experiencia Laboral</h2>
+              <div className="section-line" />
+            </div>
+
+            <div className="timeline">
+              {EXPERIENCES.map((exp, idx) => (
+                <div key={idx} className="timeline-item">
+                  <div className="timeline-dot" />
+                  <div className="timeline-content">
+                    <div className="timeline-header">
+                      <h3>{exp.title}</h3>
+                      <span className="timeline-date">{exp.date}</span>
+                    </div>
+                    <p className="timeline-company">
+                      {exp.company} · {exp.location}
+                    </p>
+                    <ul className="timeline-list">
+                      {exp.achievements.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="education-note">
+              <p>
+                🎓 <strong>Educación:</strong> Licenciatura en Sistemas de
+                Información (avanzada) · Ingeniería en Sistemas (en curso) —
+                UNLaR
+                <br />
+                📚 Curso de Automatización QA aprobado (Talento Tech, 2026)
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="activities" className="pf-experience-section">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-badge">03</span>
+              <h2 className="section-title">Actividades</h2>
+              <div className="section-line" />
+            </div>
+
+            <div className="timeline">
+              {ACTIVITIES.map((exp, idx) => (
+                <div key={idx} className="timeline-item">
+                  <div className="timeline-dot" />
+                  <div className="timeline-content">
+                    <div className="timeline-header">
+                      <h3>{exp.title}</h3>
+                      <span className="timeline-date">{exp.date}</span>
+                    </div>
+                    <p className="timeline-company">
+                      {exp.company} · {exp.location}
+                    </p>
+                    <ul className="timeline-list">
+                      {exp.achievements.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────────────────────── */}
+        {/* SKILLS SECTION */}
+        {/* ──────────────────────────────────────── */}
+        <section id="skills" className="pf-skills-section">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-badge">04</span>
+              <h2 className="section-title">Habilidades Técnicas</h2>
+              <div className="section-line" />
+            </div>
+            <p className="section-desc">
+              Tecnologías y herramientas que domino para construir aplicaciones
+              escalables y modernas.
+            </p>
+
+            <div className="skills-tabs">
+              {Object.keys(SKILLS_CATEGORIES).map((cat) => (
+                <button
+                  key={cat}
+                  className={`skill-tab ${activeSkill === cat ? "active" : ""}`}
+                  onClick={() => setActiveSkill(cat)}
+                >
+                  {cat === "frontend" && "🎨 Frontend"}
+                  {cat === "backend" && "⚙️ Backend"}
+                  {cat === "database" && "🗄️ Base de Datos"}
+                  {cat === "testing" && "🧪 Testing QA"}
+                  {cat === "tools" && "🛠️ Herramientas"}
+                </button>
+              ))}
+            </div>
+
+            <div className="skills-grid">
+              {SKILLS_CATEGORIES[activeSkill].map((skill, idx) => {
+                const brand = SKILL_ICONS[skill];
+                return (
+                  <div
+                    key={idx}
+                    className="skill-card"
+                    style={brand ? { "--brand": brand.color } : undefined}
+                  >
+                    <div className="skill-card-header">
+                      {brand && (
+                        <brand.Icon
+                          className="skill-icon"
+                          style={{ color: brand.color }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="skill-name">{skill}</span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -625,9 +837,9 @@ const Home = () => {
                     <li>
                       <span className="about-bullet" />
                       <div>
-                        <strong>🎯 Busco rol trainee o junior</strong> en
-                        desarrollo full stack, frontend o QA Testing — área en
-                        la que me especializo actualmente. Abierta a freelance o
+                        <strong>🎯 Busco rol junior</strong> como
+                        desarrolladora full stack. Como complemento, tengo
+                        formación en Automatización QA. Abierta a freelance o
                         relación de dependencia.
                       </div>
                     </li>
@@ -644,188 +856,35 @@ const Home = () => {
         </section>
 
         {/* ──────────────────────────────────────── */}
-        {/* SKILLS SECTION */}
-        {/* ──────────────────────────────────────── */}
-        <section id="skills" className="pf-skills-section">
-          <div className="section-container">
-            <div className="section-header">
-              <span className="section-badge">01</span>
-              <h2 className="section-title">Habilidades Técnicas</h2>
-              <div className="section-line" />
-            </div>
-            <p className="section-desc">
-              Tecnologías y herramientas que domino para construir aplicaciones
-              escalables y modernas.
-            </p>
-
-            <div className="skills-tabs">
-              {Object.keys(SKILLS_CATEGORIES).map((cat) => (
-                <button
-                  key={cat}
-                  className={`skill-tab ${activeSkill === cat ? "active" : ""}`}
-                  onClick={() => setActiveSkill(cat)}
-                >
-                  {cat === "frontend" && "🎨 Frontend"}
-                  {cat === "backend" && "⚙️ Backend"}
-                  {cat === "database" && "🗄️ Base de Datos"}
-                  {cat === "testing" && "🧪 Testing QA"}
-                  {cat === "tools" && "🛠️ Herramientas"}
-                </button>
-              ))}
-            </div>
-
-            <div className="skills-grid">
-              {SKILLS_CATEGORIES[activeSkill].map((skill, idx) => {
-                const brand = SKILL_ICONS[skill];
-                return (
-                  <div
-                    key={idx}
-                    className="skill-card"
-                    style={brand ? { "--brand": brand.color } : undefined}
-                  >
-                    <div className="skill-card-header">
-                      {brand && (
-                        <brand.Icon
-                          className="skill-icon"
-                          style={{ color: brand.color }}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="skill-name">{skill}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ──────────────────────────────────────── */}
-        {/* EXPERIENCE SECTION */}
-        {/* ──────────────────────────────────────── */}
-        <section className="pf-experience-section">
-          <div className="section-container">
-            <div className="section-header">
-              <span className="section-badge">02</span>
-              <h2 className="section-title">Experiencia Laboral</h2>
-              <div className="section-line" />
-            </div>
-
-            <div className="timeline">
-              {EXPERIENCES.map((exp, idx) => (
-                <div key={idx} className="timeline-item">
-                  <div className="timeline-dot" />
-                  <div className="timeline-content">
-                    <div className="timeline-header">
-                      <h3>{exp.title}</h3>
-                      <span className="timeline-date">{exp.date}</span>
-                    </div>
-                    <p className="timeline-company">
-                      {exp.company} · {exp.location}
-                    </p>
-                    <ul className="timeline-list">
-                      {exp.achievements.map((item, i) => (
-                        <li key={i}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="education-note">
-              <p>
-                🎓 <strong>Educación:</strong> Licenciatura en Sistemas de
-                Información (avanzada) · Ingeniería en Sistemas (en curso) —
-                UNLaR
-                <br />
-                📚 Especialización en curso: Testing QA
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ──────────────────────────────────────── */}
-        {/* PROJECTS SECTION */}
-        {/* ──────────────────────────────────────── */}
-        <section className="pf-projects-section">
-          <div className="section-container">
-            <div className="section-header">
-              <span className="section-badge">03</span>
-              <h2 className="section-title">Proyectos Destacados</h2>
-              <div className="section-line" />
-            </div>
-
-            <div className="projects-grid">
-              {PROJECTS.map((project, idx) => (
-                <div key={idx} className="project-card">
-                  {project.img ? (
-                    <div className="project-image">
-                      <img
-                        src={project.img}
-                        alt={project.name}
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <div className="project-image project-image-placeholder">
-                      <span>{project.name}</span>
-                      {project.badge && <small>{project.badge}</small>}
-                    </div>
-                  )}
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <div className="project-tech">
-                    {project.tech.map((t, i) => (
-                      <span key={i} className="project-tech-tag">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <ul className="project-features">
-                    {project.features.map((f, i) => (
-                      <li key={i}>✓ {f}</li>
-                    ))}
-                  </ul>
-                  <div className="project-links">
-                    {project.url && (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="project-link"
-                      >
-                        Ver proyecto →
-                      </a>
-                    )}
-                    <Link to="/projects" className="project-link-secondary">
-                      Ver más →
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ──────────────────────────────────────── */}
         {/* CERTIFICATIONS SECTION */}
         {/* ──────────────────────────────────────── */}
         <section className="pf-certifications-section">
           <div className="section-container">
             <div className="section-header">
-              <span className="section-badge">04</span>
+              <span className="section-badge">05</span>
               <h2 className="section-title">Certificaciones</h2>
               <div className="section-line" />
             </div>
 
             <div className="certifications-grid">
-              {CERTIFICATIONS.map((cert, idx) => (
+              {(showAllCerts ? CERTIFICATIONS : CERTIFICATIONS.slice(0, VISIBLE_CERTS)).map((cert, idx) => (
                 <CertCard key={idx} cert={cert} />
               ))}
             </div>
+            <div className="section-more">
+              <button
+                type="button"
+                className="pf-btn-outline"
+                aria-expanded={showAllCerts}
+                onClick={() => setShowAllCerts((v) => !v)}
+              >
+                {showAllCerts ? "Ver menos" : "Ver más"}
+              </button>
+            </div>
           </div>
         </section>
+
+        <Contact embedded />
 
         {/* ──────────────────────────────────────── */}
         {/* QUOTE & AVAILABILITY */}

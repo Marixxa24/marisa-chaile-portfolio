@@ -2,13 +2,16 @@ import React, { useState } from 'react';
 import { FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import '../styles/Contact.css';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, INSTAGRAM_URL } from '../data/profile';
 
 
 const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
-const Contact = () => {
+// embedded: se muestra como sección al final del inicio
+const Contact = ({ embedded = false }) => {
+  const Title = embedded ? 'h2' : 'h1';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,6 +36,9 @@ const Contact = () => {
     setStatus({ submitting: true, submitted: false, error: null });
 
     try {
+      if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+        throw new Error('Faltan las variables REACT_APP_EMAILJS_* (ver .env.example)');
+      }
       // ✅ Enviar con EmailJS
       await emailjs.send(
         EMAILJS_SERVICE_ID,
@@ -54,14 +60,14 @@ const Contact = () => {
 
     } catch (error) {
       console.error('Error al enviar:', error);
-      setStatus({ submitting: false, submitted: false, error: 'Error al enviar el mensaje. Intenta de nuevo.' });
+      setStatus({ submitting: false, submitted: false, error: `No se pudo enviar el mensaje. Escribime a ${EMAIL}` });
     }
   };
 
   return (
-    <div className="contact-page">
+    <div id={embedded ? 'contact' : undefined} className={`contact-page ${embedded ? 'contact-embedded' : ''}`}>
       <div className="contact-header">
-        <h1 className="page-title">Contacto</h1>
+        <Title className="page-title">Contacto</Title>
         <p className="contact-subtitle">
           ¿Tienes un proyecto en mente? ¡Hablemos!
         </p>
@@ -75,7 +81,7 @@ const Contact = () => {
             <FaEnvelope className="info-icon" />
             <div>
               <h3>Email</h3>
-              <a href="mailto:marisasolchaile@gmail.com">marisasolchaile@gmail.com</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </div>
           </div>
 
@@ -83,8 +89,8 @@ const Contact = () => {
             <FaLinkedin className="info-icon" />
             <div>
               <h3>LinkedIn</h3>
-              <a href="https://www.linkedin.com/in/marisa-chaile/" target="_blank" rel="noreferrer">
-                marisasolchaile
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                marisa-chaile
               </a>
             </div>
           </div>
@@ -100,13 +106,13 @@ const Contact = () => {
           <div className="social-contact">
             <h3>Redes Sociales</h3>
             <div className="social-icons">
-              <a href="https://github.com/marisa-chaile" target="_blank" rel="noreferrer">
+              <a href={GITHUB_URL} aria-label="GitHub" target="_blank" rel="noreferrer">
                 <FaGithub />
               </a>
-              <a href="https://www.linkedin.com/in/marisa-chaile/" target="_blank" rel="noreferrer">
+              <a href={LINKEDIN_URL} aria-label="LinkedIn" target="_blank" rel="noreferrer">
                 <FaLinkedin />
               </a>
-              <a href="https://www.instagram.com/marisasolchaile/" target="_blank" rel="noreferrer">
+              <a href={INSTAGRAM_URL} aria-label="Instagram" target="_blank" rel="noreferrer">
                 <FaInstagram />
               </a>
             </div>

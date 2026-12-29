@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaCode, FaHome, FaFolderOpen, FaCodeBranch, FaEnvelope, FaTimes, FaBars, FaUser, FaMoon, FaSun } from 'react-icons/fa';
 import '../styles/Navbar.css';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/profile';
 
 // Oscuro por defecto; si la persona eligió claro, se respeta en sus próximas visitas
 const getInitialTheme = () => {
@@ -35,7 +36,7 @@ const Navbar = () => {
 
       if (location.pathname !== '/') return;
 
-      const sectionIds = ['hero', 'about', 'skills'];
+      const sectionIds = ['hero', 'skills', 'about'];
       const scrollPos = window.scrollY + 160;
       let currentSection = 'hero';
 
@@ -79,9 +80,9 @@ const Navbar = () => {
 
   const navItems = [
     { name: 'Inicio', path: '/', hash: '#hero', id: 'hero', icon: <FaHome /> },
-    { name: 'Sobre mí', path: '/', hash: '#about', id: 'about', icon: <FaUser /> },
     { name: 'Proyectos', path: '/projects', icon: <FaFolderOpen /> },
     { name: 'Habilidades', path: '/', hash: '#skills', id: 'skills', icon: <FaCodeBranch /> },
+    { name: 'Sobre mí', path: '/', hash: '#about', id: 'about', icon: <FaUser /> },
     { name: 'Contacto', path: '/contact', icon: <FaEnvelope /> },
   ];
 
@@ -185,11 +186,11 @@ const Navbar = () => {
             </ul>
             <div className="mobile-menu-footer">
               <div className="mobile-contact">
-                <a href="mailto:marisasolchaile@gmail.com">marisasolchaile@gmail.com</a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </div>
               <div className="mobile-social">
-                <a href="https://github.com/Marixxa24" target="_blank" rel="noreferrer">GH</a>
-                <a href="https://linkedin.com/in/marisa-chaile" target="_blank" rel="noreferrer">IN</a>
+                <a href={GITHUB_URL} target="_blank" rel="noreferrer">GH</a>
+                <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">IN</a>
               </div>
             </div>
           </div>

@@ -1102,3 +1102,110 @@ body {
   border-color: rgba(201, 182, 242, 0.35);
   border-top-color: var(--pink-primary);
 }
+
+/* ── Detalles, media y botones de proyectos ─── */
+.project-details {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.project-details dt {
+  font-weight: 600;
+  color: var(--lilac-deep);
+}
+
+.project-details dd {
+  margin: 0 0 0.6rem;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+
+.project-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-media img,
+.project-media video {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.project-media video,
+.project-media-empty {
+  grid-column: 1 / -1;
+}
+
+.project-card .project-media-empty {
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+}
+
+.project-links .btn-demo,
+.project-links .btn-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--lilac);
+}
+
+.project-links .btn-demo {
+  background: linear-gradient(135deg, #ffc8dd, #c9b6f2);
+  border-color: transparent;
+  color: var(--on-pastel);
+}
+
+.project-links .btn-code {
+  background: transparent;
+  color: var(--outline-text);
+}
+
+.section-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.section-more .pf-btn-outline {
+  cursor: pointer;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* Contacto como sección del inicio */
+.contact-page.contact-embedded {
+  position: relative;
+  z-index: 5;
+  min-height: 0;
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+  background: none;
+  scroll-margin-top: 4rem;
+}
+
+/* Inicio: 4 destacados en 2 x 2 */
+@media (min-width: 769px) {
+  .pf-projects-section .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* En pantallas táctiles no hay mouse: sin cursor personalizado encima del texto */
+@media (hover: none), (max-width: 768px) {
+  .pf-cursor,
+  .pf-cursor-ring {
+    display: none;
+  }
+}

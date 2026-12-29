@@ -11,7 +11,7 @@ const projects = [
     image: "/assets/homee.jpeg",
     technologies: ["React", "Node.js", "Express", "MongoDB", "JWT", "Socket.io", "Tailwind CSS", "Cloudinary"],
     githubUrl: "https://github.com/Marixxa24/Fut-Rioja",
-    liveUrl: "https://fut-rioja.vercel.app/",
+    liveUrl: "https://fut-rioja.com.ar/",
     category: "fullstack",
     featured: true,
   },

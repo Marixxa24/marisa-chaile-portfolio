@@ -1,25 +1,15 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Marisa Chaile",
+  "name": "Marisa Chaile · Desarrolladora Full Stack Jr",
   "icons": [
     {
       "src": "marisa1.jpeg",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "marisa1.jpeg",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "marisa1.jpeg",
-      "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "400x273",
+      "type": "image/jpeg"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#15121f",
+  "background_color": "#15121f"
 }

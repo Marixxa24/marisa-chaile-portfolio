@@ -1,12 +1,19 @@
-// Proyectos destacados (fuente única: los usan el inicio y, como respaldo, la página Proyectos)
+// Fuente única de proyectos: la usan el inicio y la página Proyectos.
+// Los que tienen featured: true salen en la portada, en este mismo orden.
 export const PROJECTS = [
   {
     name: "Fut Rioja",
+    featured: true,
+    // TODO: completar (mientras estén vacíos no se muestran)
+    problem: "",
+    role: "",
+    challenge: "",
     category: "fullstack",
     badge: "MVP en producción",
-    url: "https://fut-rioja.vercel.app/",
+    demo: "https://fut-rioja.com.ar/",
+    code: null,
     description:
-      "La plataforma que conecta a jugadores, dueños de canchas y organizadores en La Rioja. Reservá, competí y gestioná el fútbol amateur desde un solo lugar.",
+      "Plataforma deportiva de La Rioja para turnos de fútbol y pádel, torneos y equipos. El jugador elige día y hora y paga online el total o una seña con Mercado Pago.",
     tech: [
       "React",
       "Node.js",
@@ -16,9 +23,13 @@ export const PROJECTS = [
       "Socket.io",
       "Tailwind CSS",
       "Cloudinary",
+      "Mercado Pago",
       "Leaflet / OpenStreetMap",
     ],
     features: [
+      "Turnos de fútbol (5, 7 y más) y pádel",
+      "Pago total o seña con Mercado Pago, directo a la cuenta del complejo",
+      "Reservas sin crear cuenta: nombre y teléfono",
       "Autenticación JWT con 4 roles (Jugador, Dueño de Cancha, Organizador de Torneos y Administrador)",
       "Reservas de canchas en tiempo real con notificaciones dinámicas mediante Socket.io",
       "Generación automática de fixtures, partidos y tablas de posiciones para torneos",
@@ -29,10 +40,82 @@ export const PROJECTS = [
     ],
     img: "/assets/homee.jpeg",
   },
-  {
+{
+  name: "NorAl",
+    featured: true,
+    // TODO: completar (mientras estén vacíos no se muestran)
+    problem: "",
+    role: "",
+    challenge: "",
+  category: "fullstack",
+  badge: "Full Stack · SaaS de gestión",
+  demo: null,
+  code: null,
+  description:
+    "Sistema de gestión para comercios de servicios: agenda de turnos, clientes, profesionales, control de stock, gastos y reportes, con reservas online y chatbot para clientes.",
+  tech: ["React", "TypeScript", "Node.js", "Express", "tRPC", "MySQL", "Drizzle ORM", "Tailwind CSS", "Docker", "Vitest"],
+  // Capturas y video demo: poner los archivos en public/assets/noral/ y listar las rutas
+  // Ej.: screenshots: ["/assets/noral/agenda.webp"], video: "/assets/noral/demo.mp4"
+  showMedia: true,
+  screenshots: [],
+  video: null,
+  features: [
+    "Agenda de turnos con estados, horarios por profesional y recuperación de cancelaciones",
+    "Reservas online con enlace público mobile-first y chatbot guiado para clientes",
+    "Control de stock con ingresos, egresos e historial de movimientos",
+    "Reportes de ingresos, gastos y ganancia operativa, con soporte de 20 monedas latinoamericanas",
+    "Pruebas automatizadas de seguridad, autenticación y recuperación de contraseña",
+  ],
+},
+{
+  name: "Smart Agenda AI",
+    featured: true,
+    // TODO: completar (mientras estén vacíos no se muestran)
+    problem: "",
+    role: "",
+    challenge: "",
+  category: "fullstack",
+  badge: "MERN + Google Gemini",
+  demo: "https://smart-agenda-ai.vercel.app/",
+  code: "https://github.com/Marixxa24/smart-agenda-ai",
+  description:
+    "Agenda inteligente que clasifica tus tareas automáticamente con IA. Solo escribís la tarea y Gemini analiza el texto y la categoriza en estudio, trabajo, salud o personal — sin que tengas que elegir nada.",
+  tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Google Gemini AI", "Axios"],
+  features: [
+    "Clasificación automática de tareas con Google Gemini 3 Flash Preview",
+    "El backend procesa, clasifica y persiste la tarea estructurada en MongoDB",
+    "Interfaz SPA simple: solo escribís y la IA hace el resto",
+    "Servicio de IA encapsulado en el backend (el frontend no toca la API key)",
+    "En desarrollo: autenticación con Google OAuth 2.0 para agenda privada por usuario",
+  ],
+  img: "https://github.com/user-attachments/assets/57170496-a355-4b11-acf8-0276b21a4f03",
+},
+{
+  name: "Automatización QA",
+    featured: true,
+    // TODO: completar (mientras estén vacíos no se muestran)
+    problem: "",
+    role: "",
+    challenge: "",
+  category: "qa",
+  badge: "QA Testing",
+  demo: null,
+  code: "https://github.com/Marixxa24/proyecto-final-automation-testing-marisa-chaile",
+  description:
+    "Framework de pruebas automatizadas en Python: interfaz (UI) sobre SauceDemo y API REST sobre JSONPlaceholder. Trabajo final del curso Automatización QA de Talento Tech.",
+  tech: ["Python", "Selenium", "Pytest", "Requests", "GitHub Actions"],
+  features: [
+    "Pruebas de UI y de API con Page Object Model",
+    "Datos de prueba leídos desde archivos CSV y JSON",
+    "Reporte HTML y capturas de pantalla cuando una prueba falla",
+    "Ejecución automática con GitHub Actions en cada push",
+  ],
+},
+{
     name: "Portfolio Personal",
     category: "fullstack",
-    url: "https://github.com/Marixxa24/marisa-chaile-portfolio",
+    demo: "https://marisa-chaile-portfolio.vercel.app/",
+    code: "https://github.com/Marixxa24/marisa-chaile-portfolio",
     description:
       "Portfolio interactivo full stack con diseño pastel, tecnologías flotantes animadas y formulario de contacto.",
     tech: ["React", "Node.js", "Express", "MongoDB"],
@@ -44,11 +127,13 @@ export const PROJECTS = [
     ],
     img: "/assets/portfolio-2.jpeg",
   },
-  {
+{
   name: "LogistiTrack",
   category: "fullstack",
   badge: "Full Stack · MERN",
-  url: "https://github.com/Marixxa24/LogistiTrack",
+  // TODO: la demo (logisti-track.vercel.app) no carga las órdenes por CORS en su API
+  demo: null,
+  code: "https://github.com/Marixxa24/LogistiTrack",
   description:
     "Aplicación web para gestión de órdenes logísticas conectada a una API REST propia. Permite crear, editar, eliminar y filtrar órdenes en tiempo real con cálculo automático de costos de envío.",
   tech: ["React", "Node.js", "Express", "MongoDB", "Material UI", "Axios", "Context API"],
@@ -63,43 +148,12 @@ export const PROJECTS = [
   img: "https://github.com/user-attachments/assets/c0fb545a-78a9-41d7-847c-db00d9e71997",
 },
 {
-  name: "Smart Agenda AI",
-  category: "fullstack",
-  badge: "MERN + Google Gemini",
-  url: "https://github.com/Marixxa24/smart-agenda-ai", // cambiá por el link real
-  description:
-    "Agenda inteligente que clasifica tus tareas automáticamente con IA. Solo escribís la tarea y Gemini analiza el texto y la categoriza en estudio, trabajo, salud o personal — sin que tengas que elegir nada.",
-  tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Google Gemini AI", "Axios"],
-  features: [
-    "Clasificación automática de tareas con Google Gemini 3 Flash Preview",
-    "El backend procesa, clasifica y persiste la tarea estructurada en MongoDB",
-    "Interfaz SPA simple: solo escribís y la IA hace el resto",
-    "Servicio de IA encapsulado en el backend (el frontend no toca la API key)",
-    "En desarrollo: autenticación con Google OAuth 2.0 para agenda privada por usuario",
-  ],
-  img: "https://github.com/user-attachments/assets/57170496-a355-4b11-acf8-0276b21a4f03",
-},
-{
-  name: "NorAl",
-  category: "fullstack",
-  badge: "Full Stack · SaaS de gestión",
-  url: null,
-  description:
-    "Sistema de gestión para comercios de servicios: agenda de turnos, clientes, profesionales, control de stock, gastos y reportes, con reservas online y chatbot para clientes.",
-  tech: ["React", "TypeScript", "Node.js", "Express", "tRPC", "MySQL", "Drizzle ORM", "Tailwind CSS", "Docker", "Vitest"],
-  features: [
-    "Agenda de turnos con estados, horarios por profesional y recuperación de cancelaciones",
-    "Reservas online con enlace público mobile-first y chatbot guiado para clientes",
-    "Control de stock con ingresos, egresos e historial de movimientos",
-    "Reportes de ingresos, gastos y ganancia operativa, con soporte de 20 monedas latinoamericanas",
-    "Pruebas automatizadas de seguridad, autenticación y recuperación de contraseña",
-  ],
-},
-{
   name: "Atelier Boutique",
   category: "fullstack",
   badge: "E-commerce · MERN",
-  url: "https://github.com/Marixxa24/atelier-boutique-ecommerce",
+  // TODO: el repo atelier-boutique-ecommerce da 404; agregar el enlace correcto
+  demo: null,
+  code: null,
   description:
     "E-commerce de indumentaria con estética editorial, carrito lateral interactivo y gestión de stock por talles y colores.",
   tech: ["React", "Node.js", "Express", "MongoDB"],
@@ -113,7 +167,8 @@ export const PROJECTS = [
   name: "Gestión de Inventario",
   category: "fullstack",
   badge: "Full Stack · MERN",
-  url: "https://github.com/Marixxa24/inventario-frontend-MernStack",
+  demo: null,
+  code: "https://github.com/Marixxa24/inventario-frontend-MernStack",
   description:
     "Sistema para gestionar el inventario de productos: interfaz web en React conectada a una API REST propia.",
   tech: ["React", "Node.js", "Express", "MongoDB"],
@@ -124,23 +179,11 @@ export const PROJECTS = [
   ],
 },
 {
-  name: "Automatización QA",
-  category: "qa",
-  badge: "QA Testing",
-  url: "https://github.com/Marixxa24/pre-entrega-automatizacion-qa",
-  description:
-    "Pruebas automatizadas sobre SauceDemo con Python, Selenium y Pytest.",
-  tech: ["Python", "Selenium", "Pytest"],
-  features: [
-    "Automatización de flujos web sobre SauceDemo",
-    "Suite de tests organizada con Pytest",
-  ],
-},
-{
   name: "Ámbar Estética",
   category: "frontend",
   badge: "Trabajo grupal · 19 commits",
-  url: "https://github.com/FLUIDOROSA-GIT/Ambar",
+  demo: null,
+  code: "https://github.com/FLUIDOROSA-GIT/Ambar",
   description:
     "Sitio web de un centro de estética que muestra tratamientos y servicios. Proyecto en equipo con diseño responsive y minimalista.",
   tech: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Git / GitHub"],
