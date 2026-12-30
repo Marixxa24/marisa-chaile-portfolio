@@ -49,5 +49,10 @@ export const ProjectLinks = ({ project }) => (
         <FaGithub /> Ver código
       </a>
     )}
+    {project.preDelivery && (
+      <a href={project.preDelivery} target="_blank" rel="noreferrer" className="btn-code">
+        <FaGithub /> Ver pre-entrega
+      </a>
+    )}
   </>
 );

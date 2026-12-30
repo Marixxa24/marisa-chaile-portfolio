@@ -101,6 +101,7 @@ export const PROJECTS = [
   badge: "QA Testing",
   demo: null,
   code: "https://github.com/Marixxa24/proyecto-final-automation-testing-marisa-chaile",
+  preDelivery: "https://github.com/Marixxa24/pre-entrega-automatizacion-qa",
   description:
     "Framework de pruebas automatizadas en Python: interfaz (UI) sobre SauceDemo y API REST sobre JSONPlaceholder. Trabajo final del curso Automatización QA de Talento Tech.",
   tech: ["Python", "Selenium", "Pytest", "Requests", "GitHub Actions"],
