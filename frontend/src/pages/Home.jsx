@@ -470,9 +470,6 @@ const Home = () => {
               <span className="pf-cursor-blink">_</span>
             </p>
 
-            <p className="pf-tagline">
-              Construyendo experiencias digitales modernas y funcionales.
-            </p>
 
             <p className="pf-desc">
               Estudiante avanzada de Ingeniería y Licenciatura en Sistemas de
