@@ -1209,3 +1209,13 @@ body {
     display: none;
   }
 }
+
+/* Portada: la imagen es vertical, el contenedor toma su alto */
+.pf-character-container {
+  aspect-ratio: auto;
+}
+
+.pf-character-image-wrapper {
+  width: 72%;
+  height: auto;
+}

@@ -558,11 +558,11 @@ const Home = () => {
 
               <div className="pf-character-image-wrapper">
                 <img
-                  src="/assets/girl_standing.webp"
-                  alt="Marisa Chaile - 3D Avatar"
+                  src="/assets/yo-portada.webp"
+                  alt="Marisa Chaile - ilustración en su escritorio"
                   className="pf-character-img"
-                  width="820"
-                  height="820"
+                  width="772"
+                  height="1139"
                   fetchPriority="high"
                 />
               </div>
@@ -785,11 +785,11 @@ const Home = () => {
               <div className="about-left">
                 <div className="about-character-wrapper">
                   <img
-                    src="/assets/girl_sitting.webp"
-                    alt="Marisa Chaile - 3D Sitting Avatar"
+                    src="/assets/yo-sobre-mi.webp"
+                    alt="Marisa Chaile - ilustración de cuerpo entero"
                     className="about-char-img"
-                    width="700"
-                    height="1245"
+                    width="760"
+                    height="810"
                     loading="lazy"
                   />
                 </div>
